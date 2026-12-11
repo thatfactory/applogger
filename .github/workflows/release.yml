@@ -72,7 +72,7 @@ jobs:
   deploy_docs:
     name: Deploy DocC
     needs: build_docs
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -83,7 +83,7 @@ jobs:
 
   notify_package_collection:
     name: Notify Package Collection
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS]
     needs: deploy_docs
     steps:
       - name: Trigger Swift Package Collection Rebuild
